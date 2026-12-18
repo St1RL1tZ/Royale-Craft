@@ -70,6 +70,15 @@ javap -cp "$CP" net.minecraft.sounds.SoundEvents 2>&1 | grep -E 'SNOWBALL|WITCH|
 echo "########## События рендера оверлеев (в jar) ##########"
 unzip -l "$MAINJAR" 2>/dev/null | grep -iE 'RenderGame|RenderGui|OverlayEvent|RegisterGuiOverlays|AddGuiOverlay' | head -15
 
+echo "########## AddGuiOverlayLayersEvent API ##########"
+probe net.minecraftforge.client.event.AddGuiOverlayLayersEvent '.*'
+probe net.minecraftforge.client.event.AddGuiOverlayLayersEvent\$AddGuiOverlayLayersEvent  '.*' 2>/dev/null
+
+echo "########## GUI-интерфейсы Forge ##########"
+unzip -l "$MAINJAR" 2>/dev/null | grep -iE 'net/minecraftforge/client/gui/' | head -25
+probe 'net.minecraft.client.gui.GuiGraphics' 'fill\(|drawString'
+probe 'net.minecraft.client.gui.LayeredDraw' '.*' 2>/dev/null | head -15
+
 echo "########## События клиента (добивка R*) ##########"
 unzip -l "$MAINJAR" 2>/dev/null | grep -E 'net/minecraftforge/client/event/[RS]' | head -30
 

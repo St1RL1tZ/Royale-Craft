@@ -3,8 +3,6 @@ package royalecraft.client;
 import royalecraft.RoyaleCraftMod;
 import royalecraft.entity.ModEntityTypes;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -13,13 +11,9 @@ import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
-import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -29,7 +23,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.api.distmarker.Dist;
@@ -139,36 +132,7 @@ public class ModClientSetup {
     }
 
     /**
-     * HUD эликсира над инвентарной панелью.
-     * Временно отключён: нужно подтвердить точное имя события рендера HUD
-     * в этой сборке Forge (см. tools/ci_probe.sh, секция «События рендера оверлеев»).
+     * HUD эликсира будет добавлен через AddGuiOverlayLayersEvent (в этой сборке
+     * Forge нет RenderGuiOverlayEvent) — см. tools/ci_probe.sh.
      */
-    @EventBusSubscriber(modid = RoyaleCraftMod.MOD_ID, bus = EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
-    public static class ElixirHud {
-
-        @SubscribeEvent
-        public static void onRenderGui(RenderGuiOverlayEvent.Post event) {
-            Minecraft mc = Minecraft.getInstance();
-            if (mc.player == null || mc.font == null) {
-                return;
-            }
-
-            int elixir = royalecraft.util.ElixirHelper.getElixir(mc.player);
-            int max = royalecraft.util.ElixirHelper.MAX_ELIXIR;
-
-            int x = 10;
-            int y = mc.getWindow().getGuiScaledHeight() - 60;
-            int width = 44;
-            int height = 8;
-
-            GuiGraphics g = event.getGuiGraphics();
-            g.fill(x, y, x + width, y + height, 0x7F000000);
-            int fill = (int) ((double) elixir / max * width);
-            if (fill > 0) {
-                g.fill(x, y, x + fill, y + height, 0xFFFF4080);
-            }
-            g.drawString(mc.font, Component.literal("Эликсир: " + elixir + "/" + max),
-                    x, y - 10, 0xFFFFFF, false);
-        }
-    }
 }
