@@ -1,0 +1,31 @@
+modLoader="javafml"
+loaderVersion="[52,)"  # Forge 52.x для Minecraft 1.21.1
+issueTrackerURL="https://github.com/St1RL1tZ/Royale-Craft/issues"
+license="All Rights Reserved"
+
+[[mods]]
+modId="royalecraft"
+version="${version}"
+displayName="RoyaleCraft"
+authors="St1RL1tZ"
+description='''
+RoyaleCraft — контент по мотивам Clash Royale для Minecraft 1.21.1 (Forge).
+
+Карты призыва войск (рыцарь, лучник, гигант, гоблины, миньоны, валькирия и др.),
+здания (ареная башня, пушка, сборщик эликсира), заклинания (огненный шар, стрелы,
+молния, гром, яд), система эликсира и основа под арену.
+'''
+
+[[dependencies.royalecraft]]
+modId="forge"
+mandatory=true
+versionRange="[52,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.royalecraft]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.21.1)"
+ordering="NONE"
+side="BOTH"

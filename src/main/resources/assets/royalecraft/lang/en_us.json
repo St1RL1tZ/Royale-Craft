@@ -1,0 +1,28 @@
+{
+  "block.royalecraft.arena_tower": "Arena Tower",
+  "block.royalecraft.cannon": "Cannon",
+  "block.royalecraft.elixir_collector": "Elixir Collector",
+
+  "item.royalecraft.knight_card": "Knight Card",
+  "item.royalecraft.archer_card": "Archer Card",
+  "item.royalecraft.giant_card": "Giant Card",
+  "item.royalecraft.goblin_card": "Goblins Card",
+  "item.royalecraft.spear_goblins_card": "Spear Goblins Card",
+  "item.royalecraft.minions_card": "Minions Card",
+  "item.royalecraft.mini_pekka_card": "Mini P.E.K.K.A. Card",
+  "item.royalecraft.valkyrie_card": "Valkyrie Card",
+  "item.royalecraft.skeletons_card": "Skeletons Card",
+
+  "item.royalecraft.fireball_spell": "Fireball",
+  "item.royalecraft.arrows_spell": "Arrows",
+  "item.royalecraft.lightning_spell": "Lightning",
+  "item.royalecraft.zap_spell": "Zap",
+  "item.royalecraft.poison_spell": "Poison",
+
+  "itemGroup.royalecraft": "RoyaleCraft",
+
+  "royalecraft.not_enough_elixir": "Not enough elixir!",
+  "royalecraft.card.elixir_cost": "Elixir cost: %d",
+  "royalecraft.card.cooldown_seconds": "Cooldown: %d sec.",
+  "royalecraft.spell.zap": "Zapped!"
+}

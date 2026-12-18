@@ -1,0 +1,28 @@
+{
+  "block.royalecraft.arena_tower": "Ареная башня",
+  "block.royalecraft.cannon": "Пушка",
+  "block.royalecraft.elixir_collector": "Сборщик эликсира",
+
+  "item.royalecraft.knight_card": "Карта рыцаря",
+  "item.royalecraft.archer_card": "Карта лучника",
+  "item.royalecraft.giant_card": "Карта гиганта",
+  "item.royalecraft.goblin_card": "Карта гоблинов",
+  "item.royalecraft.spear_goblins_card": "Карта копейщиков",
+  "item.royalecraft.minions_card": "Карта миньонов",
+  "item.royalecraft.mini_pekka_card": "Карта Mini P.E.K.K.A.",
+  "item.royalecraft.valkyrie_card": "Карта валькирии",
+  "item.royalecraft.skeletons_card": "Карта скелетов",
+
+  "item.royalecraft.fireball_spell": "Огненный шар",
+  "item.royalecraft.arrows_spell": "Стрелы",
+  "item.royalecraft.lightning_spell": "Молния",
+  "item.royalecraft.zap_spell": "Гром",
+  "item.royalecraft.poison_spell": "Яд",
+
+  "itemGroup.royalecraft": "RoyaleCraft",
+
+  "royalecraft.not_enough_elixir": "Недостаточно эликсира!",
+  "royalecraft.card.elixir_cost": "Эликсир: %d",
+  "royalecraft.card.cooldown_seconds": "Перезарядка: %d сек.",
+  "royalecraft.spell.zap": "Громом по площади!"
+}

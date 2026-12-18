@@ -1,0 +1,34 @@
+{
+  "criteria": {
+    "summon_giant": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "royalecraft:giant_card"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "summon_giant"
+    ]
+  ],
+  "parent": "royalecraft:royale_root",
+  "rewards": {
+    "experience": 50
+  },
+  "display": {
+    "title": "Гигант на арену",
+    "description": "За крафт карты гиганта",
+    "icon": {
+      "item": "royalecraft:giant_card"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

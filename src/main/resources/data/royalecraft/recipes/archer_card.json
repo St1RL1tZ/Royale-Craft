@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "minecraft:stick" },
+    { "item": "minecraft:flint" },
+    { "item": "minecraft:feather" }
+  ],
+  "result": {
+    "item": "royalecraft:archer_card",
+    "count": 1
+  }
+}

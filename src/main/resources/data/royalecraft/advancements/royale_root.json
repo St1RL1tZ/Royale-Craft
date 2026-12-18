@@ -1,0 +1,35 @@
+{
+  "criteria": {
+    "royale_root": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "royalecraft:knight_card"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "royale_root"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "royalecraft:knight_card"
+    ]
+  },
+  "display": {
+    "title": "RoyaleCraft",
+    "description": "Получите свою первую карту войска",
+    "icon": {
+      "item": "royalecraft:knight_card"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

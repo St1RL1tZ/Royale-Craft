@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "minecraft:blaze_powder" },
+    { "item": "minecraft:gunpowder" },
+    { "item": "minecraft:coal" }
+  ],
+  "result": {
+    "item": "royalecraft:fireball_spell",
+    "count": 1
+  }
+}

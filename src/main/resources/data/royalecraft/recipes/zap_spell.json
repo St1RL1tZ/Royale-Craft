@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "minecraft:copper_ingot" },
+    { "item": "minecraft:amethyst_shard" }
+  ],
+  "result": {
+    "item": "royalecraft:zap_spell",
+    "count": 1
+  }
+}
