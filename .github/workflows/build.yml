@@ -25,6 +25,11 @@ jobs:
         with:
           gradle-version: '9.3.0'
 
+      - name: Probe Minecraft API
+        run: |
+          chmod +x tools/ci_probe.sh
+          bash tools/ci_probe.sh 2>&1 | tee probe-output.log
+
       - name: Build mod (gradle build)
         run: |
           set -o pipefail
@@ -37,6 +42,8 @@ jobs:
           git config user.name "github-actions"
           git checkout --orphan ci-logs
           git rm -rf --quiet . || true
+          cat probe-output.log build-output.log > build-output.log.full 2>/dev/null || true
+          mv build-output.log.full build-output.log
           git add -f build-output.log
           git commit -m "CI build log for run ${{ github.run_id }}" --allow-empty
           git push -f origin ci-logs
