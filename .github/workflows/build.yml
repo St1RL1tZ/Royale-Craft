@@ -1,9 +1,10 @@
 name: Build RoyaleCraft Mod
 
 on:
-  push:
-    branches: [arena/27deaad6-royale-craft]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -19,15 +20,30 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Setup Gradle
+      - name: Setup Gradle 8.8
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
 
       - name: Build mod (gradle build)
-        run: gradle build --no-daemon
+        run: |
+          set -o pipefail
+          gradle build --no-daemon --stacktrace 2>&1 | tee build-output.log
+
+      - name: Upload build log to ci-logs branch (on failure)
+        if: failure()
+        run: |
+          git config user.email "github-actions@github.com"
+          git config user.name "github-actions"
+          git checkout --orphan ci-logs
+          git rm -rf --quiet . || true
+          git add -f build-output.log
+          git commit -m "CI build log for run ${{ github.run_id }}" --allow-empty
+          git push -f origin ci-logs
 
       - name: Upload mod jar artifact
         uses: actions/upload-artifact@v4
         with:
           name: royalecraft-jar
           path: build/libs/*.jar
-          retention-days: 7
+          retention-days: 30
