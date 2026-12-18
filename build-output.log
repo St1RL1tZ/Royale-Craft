@@ -1,0 +1,545 @@
+MAINJAR=.gradle/mavenizer/repo/net/minecraftforge/forge/1.21.1-52.1.21/forge-1.21.1-52.1.21.jar
+########## КЛЮЧЕВЫЕ ГЕТТЕРЫ Entity ##########
+=================== javap net.minecraft.world.entity.Entity ===================
+public abstract class net.minecraft.world.entity.Entity extends net.minecraftforge.common.capabilities.CapabilityProvider<net.minecraft.world.entity.Entity> implements net.minecraft.network.syncher.SyncedDataHolder, net.minecraft.world.Nameable, net.minecraft.world.level.entity.EntityAccess, net.minecraft.commands.CommandSource, net.minecraft.world.scores.ScoreHolder, net.minecraftforge.common.extensions.IForgeEntity {
+  public int tickCount;
+  protected it.unimi.dsi.fastutil.objects.Object2DoubleMap<net.minecraft.tags.TagKey<net.minecraft.world.level.material.Fluid>> fluidHeight;
+  public net.minecraft.world.entity.Entity(net.minecraft.world.entity.EntityType<?>, net.minecraft.world.level.Level);
+  public boolean isColliding(net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+  public final void discard();
+  public void setPose(net.minecraft.world.entity.Pose);
+  public final void setPos(net.minecraft.world.phys.Vec3);
+  public void setPos(double, double, double);
+  public static net.minecraft.world.phys.Vec3 collideBoundingBox(net.minecraft.world.entity.Entity, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.AABB, net.minecraft.world.level.Level, java.util.List<net.minecraft.world.phys.shapes.VoxelShape>);
+  protected void onInsideBlock(net.minecraft.world.level.block.state.BlockState);
+  public net.minecraft.core.BlockPos adjustSpawnLocation(net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos);
+  public void gameEvent(net.minecraft.core.Holder<net.minecraft.world.level.gameevent.GameEvent>, net.minecraft.world.entity.Entity);
+  public void gameEvent(net.minecraft.core.Holder<net.minecraft.world.level.gameevent.GameEvent>);
+  protected void playCombinationStepSounds(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.block.state.BlockState, net.minecraft.core.BlockPos, net.minecraft.core.BlockPos);
+  protected void playMuffledStepSound(net.minecraft.world.level.block.state.BlockState, net.minecraft.core.BlockPos);
+  protected void playStepSound(net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+  public void playSound(net.minecraft.sounds.SoundEvent, float, float);
+  public void playSound(net.minecraft.sounds.SoundEvent);
+  protected void checkFallDamage(double, boolean, net.minecraft.world.level.block.state.BlockState, net.minecraft.core.BlockPos);
+  protected net.minecraft.world.level.block.state.BlockState getBlockStateOnLegacy();
+  public net.minecraft.world.level.block.state.BlockState getBlockStateOn();
+  public boolean isEyeInFluid(net.minecraft.tags.TagKey<net.minecraft.world.level.material.Fluid>);
+  public float getLightLevelDependentMagicValue();
+  public void moveTo(net.minecraft.world.phys.Vec3);
+  public void moveTo(double, double, double);
+  public void moveTo(net.minecraft.core.BlockPos, float, float);
+  public void moveTo(net.minecraft.world.phys.Vec3, float, float);
+  public void moveTo(double, double, double, float, float);
+  public float distanceTo(net.minecraft.world.entity.Entity);
+  public double distanceToSqr(double, double, double);
+  public double distanceToSqr(net.minecraft.world.entity.Entity);
+  public double distanceToSqr(net.minecraft.world.phys.Vec3);
+  public final net.minecraft.world.phys.Vec3 getEyePosition();
+  public final net.minecraft.world.phys.Vec3 getEyePosition(float);
+  protected abstract void readAdditionalSaveData(net.minecraft.nbt.CompoundTag);
+  protected abstract void addAdditionalSaveData(net.minecraft.nbt.CompoundTag);
+  public net.minecraft.world.entity.item.ItemEntity spawnAtLocation(net.minecraft.world.level.ItemLike);
+  public net.minecraft.world.entity.item.ItemEntity spawnAtLocation(net.minecraft.world.level.ItemLike, int);
+  public boolean isAlive();
+grep: write error: Broken pipe
+########## Player ##########
+=================== javap net.minecraft.world.entity.player.Player ===================
+  protected net.minecraft.world.item.ItemCooldowns createItemCooldowns();
+  public void displayClientMessage(net.minecraft.network.chat.Component, boolean);
+  public net.minecraft.world.item.ItemCooldowns getCooldowns();
+########## LivingEntity ##########
+=================== javap net.minecraft.world.entity.LivingEntity ===================
+  public boolean hurt(net.minecraft.world.damagesource.DamageSource, float);
+  public boolean isAlive();
+########## DamageSources ##########
+=================== javap net.minecraft.world.damagesource.DamageSources ===================
+  public net.minecraft.world.damagesource.DamageSource generic();
+  public net.minecraft.world.damagesource.DamageSource mobAttack(net.minecraft.world.entity.LivingEntity);
+  public net.minecraft.world.damagesource.DamageSource playerAttack(net.minecraft.world.entity.player.Player);
+  public net.minecraft.world.damagesource.DamageSource arrow(net.minecraft.world.entity.projectile.AbstractArrow, net.minecraft.world.entity.Entity);
+  public net.minecraft.world.damagesource.DamageSource fireball(net.minecraft.world.entity.projectile.Fireball, net.minecraft.world.entity.Entity);
+  public net.minecraft.world.damagesource.DamageSource thrown(net.minecraft.world.entity.Entity, net.minecraft.world.entity.Entity);
+  public net.minecraft.world.damagesource.DamageSource genericKill();
+########## AreaEffectCloud ##########
+=================== javap net.minecraft.world.entity.AreaEffectCloud ===================
+  public void setRadius(float);
+  public void addEffect(net.minecraft.world.effect.MobEffectInstance);
+  public void setDuration(int);
+  public void setRadiusOnUse(float);
+  public void setRadiusPerTick(float);
+  public void setDurationOnUse(int);
+########## NearestAttackableTargetGoal ##########
+=================== javap net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal ===================
+  public net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal(net.minecraft.world.entity.Mob, java.lang.Class<T>, boolean);
+  public net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal(net.minecraft.world.entity.Mob, java.lang.Class<T>, boolean, java.util.function.Predicate<net.minecraft.world.entity.LivingEntity>);
+  public net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal(net.minecraft.world.entity.Mob, java.lang.Class<T>, boolean, boolean);
+  public net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal(net.minecraft.world.entity.Mob, java.lang.Class<T>, int, boolean, boolean, java.util.function.Predicate<net.minecraft.world.entity.LivingEntity>);
+########## EntityRenderer ##########
+=================== javap net.minecraft.client.renderer.entity.EntityRenderer ===================
+  protected float shadowRadius;
+  public void render(T, float, float, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource, int);
+  public abstract net.minecraft.resources.ResourceLocation getTextureLocation(T);
+########## EntityModel ##########
+=================== javap net.minecraft.client.model.EntityModel ===================
+  public abstract void setupAnim(T, float, float, float, float, float);
+  public void prepareMobModel(T, float, float, float);
+########## GuiGraphics ##########
+=================== javap net.minecraft.client.gui.GuiGraphics ===================
+  public void fill(int, int, int, int, int);
+  public void fill(int, int, int, int, int, int);
+  public void fill(net.minecraft.client.renderer.RenderType, int, int, int, int, int);
+  public void fill(net.minecraft.client.renderer.RenderType, int, int, int, int, int, int);
+  public int drawString(net.minecraft.client.gui.Font, java.lang.String, int, int, int);
+  public int drawString(net.minecraft.client.gui.Font, java.lang.String, int, int, int, boolean);
+  public int drawString(net.minecraft.client.gui.Font, java.lang.String, float, float, int, boolean);
+  public int drawString(net.minecraft.client.gui.Font, net.minecraft.util.FormattedCharSequence, int, int, int);
+  public int drawString(net.minecraft.client.gui.Font, net.minecraft.util.FormattedCharSequence, int, int, int, boolean);
+  public int drawString(net.minecraft.client.gui.Font, net.minecraft.util.FormattedCharSequence, float, float, int, boolean);
+  public int drawString(net.minecraft.client.gui.Font, net.minecraft.network.chat.Component, int, int, int);
+  public int drawString(net.minecraft.client.gui.Font, net.minecraft.network.chat.Component, int, int, int, boolean);
+  public int drawStringWithBackdrop(net.minecraft.client.gui.Font, net.minecraft.network.chat.Component, int, int, int, int);
+########## Minecraft ##########
+=================== javap net.minecraft.client.Minecraft ===================
+  public final net.minecraft.client.gui.Font font;
+  public final net.minecraft.client.gui.Font fontFilterFishy;
+  public net.minecraft.client.multiplayer.MultiPlayerGameMode gameMode;
+  public net.minecraft.client.multiplayer.ClientLevel level;
+  public net.minecraft.client.player.LocalPlayer player;
+  public net.minecraft.client.multiplayer.ProfileKeyPairManager getProfileKeyPairManager();
+  public void setLevel(net.minecraft.client.multiplayer.ClientLevel, net.minecraft.client.gui.screens.ReceivingLevelScreen$Reason);
+  public boolean allowsMultiplayer();
+  public com.mojang.authlib.minecraft.BanDetails multiplayerBan();
+  public net.minecraft.client.multiplayer.ClientPacketListener getConnection();
+  public static net.minecraft.client.Minecraft getInstance();
+  public void updateReportEnvironment(net.minecraft.client.multiplayer.chat.report.ReportEnvironment);
+  public net.minecraft.client.multiplayer.ServerData getCurrentServer();
+  public boolean hasSingleplayerServer();
+  public net.minecraft.client.server.IntegratedServer getSingleplayerServer();
+  public boolean isSingleplayer();
+  public com.mojang.blaze3d.platform.Window getWindow();
+  public void prepareForMultiplayer();
+  public net.minecraft.client.multiplayer.chat.ChatListener getChatListener();
+  public net.minecraft.client.multiplayer.chat.report.ReportingContext getReportingContext();
+########## Window ##########
+=================== javap net.minecraft.client.Window ===================
+########## Item$Properties ##########
+=================== javap net.minecraft.world.item.Item$Properties ===================
+  public net.minecraft.world.item.Item$Properties stacksTo(int);
+  public net.minecraft.world.item.Item$Properties fireResistant();
+########## Level ##########
+=================== javap net.minecraft.world.level.Level ===================
+  public final net.minecraft.util.RandomSource random;
+  public final boolean isClientSide;
+  public boolean isClientSide();
+  public void playSound(net.minecraft.world.entity.Entity, net.minecraft.core.BlockPos, net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundSource, float, float);
+  public void playSound(net.minecraft.world.entity.player.Player, net.minecraft.core.BlockPos, net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundSource, float, float);
+  public void playSound(net.minecraft.world.entity.player.Player, double, double, double, net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundSource);
+  public void playSound(net.minecraft.world.entity.player.Player, double, double, double, net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundSource, float, float);
+  public void playSound(net.minecraft.world.entity.player.Player, double, double, double, net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent>, net.minecraft.sounds.SoundSource, float, float);
+  public void playSound(net.minecraft.world.entity.player.Player, net.minecraft.world.entity.Entity, net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundSource, float, float);
+  public net.minecraft.world.damagesource.DamageSources damageSources();
+########## AABB ##########
+=================== javap net.minecraft.world.phys.AABB ===================
+########## SoundSource ##########
+=================== javap net.minecraft.sounds.SoundSource ===================
+  public static final net.minecraft.sounds.SoundSource MASTER;
+  public static final net.minecraft.sounds.SoundSource BLOCKS;
+  public static final net.minecraft.sounds.SoundSource NEUTRAL;
+  public static final net.minecraft.sounds.SoundSource PLAYERS;
+########## Registries ##########
+=================== javap net.minecraft.core.registries.Registries ===================
+  public static final net.minecraft.resources.ResourceKey<net.minecraft.core.Registry<net.minecraft.world.level.block.Block>> BLOCK;
+  public static final net.minecraft.resources.ResourceKey<net.minecraft.core.Registry<com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.Block>>> BLOCK_TYPE;
+  public static final net.minecraft.resources.ResourceKey<net.minecraft.core.Registry<net.minecraft.world.level.block.entity.BlockEntityType<?>>> BLOCK_ENTITY_TYPE;
+  public static final net.minecraft.resources.ResourceKey<net.minecraft.core.Registry<net.minecraft.world.level.levelgen.blockpredicates.BlockPredicateType<?>>> BLOCK_PREDICATE_TYPE;
+  public static final net.minecraft.resources.ResourceKey<net.minecraft.core.Registry<net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProviderType<?>>> BLOCK_STATE_PROVIDER_TYPE;
+  public static final net.minecraft.resources.ResourceKey<net.minecraft.core.Registry<net.minecraft.world.item.CreativeModeTab>> CREATIVE_MODE_TAB;
+  public static final net.minecraft.resources.ResourceKey<net.minecraft.core.Registry<net.minecraft.world.item.Item>> ITEM;
+  public static final net.minecraft.resources.ResourceKey<net.minecraft.core.Registry<net.minecraft.world.level.levelgen.structure.templatesystem.rule.blockentity.RuleBlockEntityModifierType<?>>> RULE_BLOCK_ENTITY_MODIFIER;
+  public static final net.minecraft.resources.ResourceKey<net.minecraft.core.Registry<net.minecraft.advancements.critereon.ItemSubPredicate$Type<?>>> ITEM_SUB_PREDICATE_TYPE;
+  public static final net.minecraft.resources.ResourceKey<net.minecraft.core.Registry<net.minecraft.world.level.storage.loot.functions.LootItemFunction>> ITEM_MODIFIER;
+########## CreativeModeTab$Builder ##########
+=================== javap net.minecraft.world.item.CreativeModeTab$Builder ===================
+  public net.minecraft.world.item.CreativeModeTab$Builder title(net.minecraft.network.chat.Component);
+  public net.minecraft.world.item.CreativeModeTab$Builder icon(java.util.function.Supplier<net.minecraft.world.item.ItemStack>);
+  public net.minecraft.world.item.CreativeModeTab$Builder displayItems(net.minecraft.world.item.CreativeModeTab$DisplayItemsGenerator);
+  public net.minecraft.world.item.CreativeModeTab build();
+########## SoundEvents (добивка) ##########
+  public static final net.minecraft.sounds.SoundEvent BAMBOO_SAPLING_BREAK;
+  public static final net.minecraft.sounds.SoundEvent BAMBOO_SAPLING_HIT;
+  public static final net.minecraft.sounds.SoundEvent BAMBOO_SAPLING_PLACE;
+  public static final net.minecraft.sounds.SoundEvent CHERRY_SAPLING_BREAK;
+  public static final net.minecraft.sounds.SoundEvent CHERRY_SAPLING_FALL;
+  public static final net.minecraft.sounds.SoundEvent CHERRY_SAPLING_HIT;
+  public static final net.minecraft.sounds.SoundEvent CHERRY_SAPLING_PLACE;
+  public static final net.minecraft.sounds.SoundEvent CHERRY_SAPLING_STEP;
+  public static final net.minecraft.sounds.SoundEvent LIGHTNING_BOLT_IMPACT;
+  public static final net.minecraft.sounds.SoundEvent LIGHTNING_BOLT_THUNDER;
+  public static final net.minecraft.core.Holder$Reference<net.minecraft.sounds.SoundEvent> NOTE_BLOCK_BASEDRUM;
+  public static final net.minecraft.core.Holder$Reference<net.minecraft.sounds.SoundEvent> NOTE_BLOCK_BASS;
+  public static final net.minecraft.core.Holder$Reference<net.minecraft.sounds.SoundEvent> NOTE_BLOCK_BELL;
+  public static final net.minecraft.core.Holder$Reference<net.minecraft.sounds.SoundEvent> NOTE_BLOCK_CHIME;
+  public static final net.minecraft.core.Holder$Reference<net.minecraft.sounds.SoundEvent> NOTE_BLOCK_FLUTE;
+########## События рендера оверлеев (в jar) ##########
+     1094  1989-11-26 00:00   net/minecraftforge/client/event/AddGuiOverlayLayersEvent.class
+     1862  1989-11-26 00:00   net/minecraftforge/client/event/CustomizeGuiOverlayEvent$BossEventProgress.class
+     1426  1989-11-26 00:00   net/minecraftforge/client/event/CustomizeGuiOverlayEvent$Chat.class
+     1572  1989-11-26 00:00   net/minecraftforge/client/event/CustomizeGuiOverlayEvent$DebugText$Side.class
+     1954  1989-11-26 00:00   net/minecraftforge/client/event/CustomizeGuiOverlayEvent$DebugText.class
+     1646  1989-11-26 00:00   net/minecraftforge/client/event/CustomizeGuiOverlayEvent.class
+########## События клиента (добивка R*) ##########
+      889  1989-11-26 00:00   net/minecraftforge/client/event/RecipesUpdatedEvent.class
+     1538  1989-11-26 00:00   net/minecraftforge/client/event/RegisterClientCommandsEvent.class
+     1215  1989-11-26 00:00   net/minecraftforge/client/event/RegisterClientReloadListenersEvent.class
+     2091  1989-11-26 00:00   net/minecraftforge/client/event/RegisterClientTooltipComponentFactoriesEvent.class
+     1330  1989-11-26 00:00   net/minecraftforge/client/event/RegisterColorHandlersEvent$Block.class
+     1526  1989-11-26 00:00   net/minecraftforge/client/event/RegisterColorHandlersEvent$ColorResolvers.class
+     1580  1989-11-26 00:00   net/minecraftforge/client/event/RegisterColorHandlersEvent$Item.class
+      963  1989-11-26 00:00   net/minecraftforge/client/event/RegisterColorHandlersEvent.class
+     1509  1989-11-26 00:00   net/minecraftforge/client/event/RegisterDimensionSpecialEffectsEvent.class
+     1615  1989-11-26 00:00   net/minecraftforge/client/event/RegisterEntitySpectatorShadersEvent.class
+     2505  1989-11-26 00:00   net/minecraftforge/client/event/RegisterItemDecorationsEvent.class
+     1175  1989-11-26 00:00   net/minecraftforge/client/event/RegisterKeyMappingsEvent.class
+     3820  1989-11-26 00:00   net/minecraftforge/client/event/RegisterNamedRenderTypesEvent.class
+     2988  1989-11-26 00:00   net/minecraftforge/client/event/RegisterParticleProvidersEvent.class
+     2685  1989-11-26 00:00   net/minecraftforge/client/event/RegisterPresetEditorsEvent.class
+     3637  1989-11-26 00:00   net/minecraftforge/client/event/RegisterRecipeBookCategoriesEvent.class
+     2261  1989-11-26 00:00   net/minecraftforge/client/event/RegisterShadersEvent.class
+     2644  1989-11-26 00:00   net/minecraftforge/client/event/RegisterTextureAtlasSpriteLoadersEvent.class
+     1873  1989-11-26 00:00   net/minecraftforge/client/event/RenderArmEvent.class
+     1553  1989-11-26 00:00   net/minecraftforge/client/event/RenderBlockScreenEffectEvent$OverlayType.class
+     2215  1989-11-26 00:00   net/minecraftforge/client/event/RenderBlockScreenEffectEvent.class
+     2383  1989-11-26 00:00   net/minecraftforge/client/event/RenderHandEvent.class
+     1844  1989-11-26 00:00   net/minecraftforge/client/event/RenderHighlightEvent$Block.class
+     1764  1989-11-26 00:00   net/minecraftforge/client/event/RenderHighlightEvent$Entity.class
+     2287  1989-11-26 00:00   net/minecraftforge/client/event/RenderHighlightEvent.class
+     2677  1989-11-26 00:00   net/minecraftforge/client/event/RenderItemInFrameEvent.class
+     1179  1989-11-26 00:00   net/minecraftforge/client/event/RenderLevelStageEvent$RegisterStageEvent.class
+     5796  1989-11-26 00:00   net/minecraftforge/client/event/RenderLevelStageEvent$Stage.class
+     2446  1989-11-26 00:00   net/minecraftforge/client/event/RenderLevelStageEvent.class
+     1762  1989-11-26 00:00   net/minecraftforge/client/event/RenderLivingEvent$Post.class
+grep: write error: Broken pipe
+=================== Конец зонда v2 ===================
+
+Welcome to Gradle 9.3.0!
+
+Here are the highlights of this release:
+ - Test reporting improvements
+ - Error and warning improvements
+ - Build authoring improvements
+
+For more details see https://docs.gradle.org/9.3.0/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Parallel Configuration Cache is an incubating feature.
+Configuration on demand is an incubating feature.
+Calculating task graph as no cached configuration is available for tasks: build
+
+> Configure project :
+Minecraft Mavenizer 0.5.21 by Forge Development LLC
+  Output:             /home/runner/work/Royale-Craft/Royale-Craft/.gradle/mavenizer/repo
+  Output JSON:        /home/runner/work/Royale-Craft/Royale-Craft/.gradle/mavenizer/dependencies/default.json
+  Dependencies Only:  false
+  Cache:              /home/runner/.gradle/caches/minecraftforge/forgegradle/mavenizer/caches
+  JDK Cache:          /home/runner/.gradle/caches/minecraftforge/forgegradle/mavenizer/caches
+  Offline:            false
+  Cache Only:         false
+  Ignore Cache:       false
+  Mappings:           official-1.21.1
+  Foreign Repos:      [https://repo.maven.apache.org/maven2/, https://maven.minecraftforge.net/, https://libraries.minecraft.net/]
+  GradleVariantHack:  true
+  Disable Gradle:     false
+  Stub Jars:          false
+
+Processing Minecraft dependency: net.minecraftforge:forge:1.21.1-52.1.21
+Processing Minecraft Forge (userdev): 1.21.1-52.1.21
+Mappings Zip
+  extract[mappings]
+  downloadLauncherManifest
+  downloadVersionJson[1.21.1]
+  download[1.21.1][client_mappings]
+  mergeMappings
+  download[1.21.1][server_mappings]
+  srg2names[official-1.21.1]
+Mappings POM
+  pom[mappings_official]
+Mappings map2obf
+  mapped2obf[official-1.21.1]
+Mappings map2srg
+  mapped2srg[official-1.21.1]
+Client Extra
+  download[1.21.1][client]
+  extract[mappings]
+  mergeMappings
+  extra[client]
+Client Maven POM
+  pom[client-extra]
+Sources
+  listLibraries
+  download[1.21.1][server]
+  extractServer
+  stripServer
+  stripClient
+  merge
+  rename
+  modifyAccess
+  stripSides
+  decompile
+  extract[inject]
+  inject
+  patch
+  patch[forge]
+  downloadSources
+  injectSources[forge]
+  remap[forge][official-1.21.1][javadoc]
+  remap[forge][official-1.21.1][javadoc][variants]
+Classes
+  recompile[forge][official-1.21.1]
+  injectData[forge][official-1.21.1]
+  injectData[forge][official-1.21.1][variants]
+Maven POM
+  pom[forge]
+Metadata
+  metadata[forge]
+    Cache miss!
+    java.lang.Exception: Cache miss! Stacktrace for Information Only
+    	at net.minecraftforge.mcmaven.impl.Mavenizer.assertNotCacheOnly(Mavenizer.java:60)
+    	at net.minecraftforge.mcmaven.impl.Mavenizer.checkCache(Mavenizer.java:94)
+    	at net.minecraftforge.mcmaven.impl.repo.forge.ForgeRepo.lambda$metadata$0(ForgeRepo.java:365)
+    	at net.minecraftforge.mcmaven.impl.util.Task$Simple.execute(Task.java:145)
+    	at net.minecraftforge.mcmaven.impl.repo.Repo$PendingArtifact.get(Repo.java:243)
+    	at net.minecraftforge.mcmaven.impl.MinecraftMaven.finalize(MinecraftMaven.java:408)
+    	at net.minecraftforge.mcmaven.impl.MinecraftMaven.createForge(MinecraftMaven.java:241)
+    	at net.minecraftforge.mcmaven.impl.MinecraftMaven.run(MinecraftMaven.java:119)
+    	at net.minecraftforge.mcmaven.cli.MavenTask.run(MavenTask.java:218)
+    	at net.minecraftforge.mcmaven.cli.Main.run(Main.java:70)
+    	at net.minecraftforge.mcmaven.cli.Main.main(Main.java:23)
+  metadata[forge][variants]
+Minecraft Maven has finished, took 0:00.809
+
+> Task :processTestResources NO-SOURCE
+> Task :processResources
+
+> Task :compileJava
+/home/runner/work/Royale-Craft/Royale-Craft/src/main/java/royalecraft/client/ModClientSetup.java:32: error: cannot find symbol
+import net.minecraftforge.client.event.RenderGuiOverlayEvent;
+                                      ^
+  symbol:   class RenderGuiOverlayEvent
+  location: package net.minecraftforge.client.event
+/home/runner/work/Royale-Craft/Royale-Craft/src/main/java/royalecraft/client/ModClientSetup.java:150: error: package RenderGuiOverlayEvent does not exist
+        public static void onRenderGui(RenderGuiOverlayEvent.Post event) {
+                                                            ^
+/home/runner/work/Royale-Craft/Royale-Craft/src/main/java/royalecraft/RoyaleCraftMod.java:29: warning: [removal] get() in FMLJavaModLoadingContext has been deprecated and marked for removal
+        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+                                                   ^
+2 errors
+1 warning
+
+> Task :compileJava FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797611425843.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/Royale-Craft/Royale-Craft/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler output below.
+  /home/runner/work/Royale-Craft/Royale-Craft/src/main/java/royalecraft/client/ModClientSetup.java:32: error: cannot find symbol
+  import net.minecraftforge.client.event.RenderGuiOverlayEvent;
+                                        ^
+    symbol:   class RenderGuiOverlayEvent
+    location: package net.minecraftforge.client.event
+  /home/runner/work/Royale-Craft/Royale-Craft/src/main/java/royalecraft/RoyaleCraftMod.java:29: warning: [removal] get() in FMLJavaModLoadingContext has been deprecated and marked for removal
+          IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+                                                     ^
+  /home/runner/work/Royale-Craft/Royale-Craft/src/main/java/royalecraft/client/ModClientSetup.java:150: error: package RenderGuiOverlayEvent does not exist
+          public static void onRenderGui(RenderGuiOverlayEvent.Post event) {
+                                                              ^
+  2 errors
+  1 warning
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+* Exception is:
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':compileJava'.
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
+	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:121)
+	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:41)
+	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+	at org.gradle.execution.plan.DefaultNodeExecutor.executeLocalTaskNode(DefaultNodeExecutor.java:55)
+	at org.gradle.execution.plan.DefaultNodeExecutor.execute(DefaultNodeExecutor.java:34)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:355)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:343)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:339)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:339)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+Caused by: org.gradle.api.internal.tasks.compile.CompilationFailedException: Compilation failed; see the compiler output below.
+/home/runner/work/Royale-Craft/Royale-Craft/src/main/java/royalecraft/client/ModClientSetup.java:32: error: cannot find symbol
+import net.minecraftforge.client.event.RenderGuiOverlayEvent;
+                                      ^
+  symbol:   class RenderGuiOverlayEvent
+  location: package net.minecraftforge.client.event
+/home/runner/work/Royale-Craft/Royale-Craft/src/main/java/royalecraft/client/ModClientSetup.java:150: error: package RenderGuiOverlayEvent does not exist
+        public static void onRenderGui(RenderGuiOverlayEvent.Post event) {
+                                                            ^
+/home/runner/work/Royale-Craft/Royale-Craft/src/main/java/royalecraft/RoyaleCraftMod.java:29: warning: [removal] get() in FMLJavaModLoadingContext has been deprecated and marked for removal
+        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+                                                   ^
+2 errors
+1 warning
+	at org.gradle.api.internal.tasks.compile.JdkJavaCompiler.execute(JdkJavaCompiler.java:89)
+	at org.gradle.api.internal.tasks.compile.JdkJavaCompiler.execute(JdkJavaCompiler.java:50)
+	at org.gradle.api.internal.tasks.compile.NormalizingJavaCompiler.delegateAndHandleErrors(NormalizingJavaCompiler.java:98)
+	at org.gradle.api.internal.tasks.compile.NormalizingJavaCompiler.execute(NormalizingJavaCompiler.java:52)
+	at org.gradle.api.internal.tasks.compile.NormalizingJavaCompiler.execute(NormalizingJavaCompiler.java:38)
+	at org.gradle.api.internal.tasks.compile.AnnotationProcessorDiscoveringCompiler.execute(AnnotationProcessorDiscoveringCompiler.java:52)
+	at org.gradle.api.internal.tasks.compile.AnnotationProcessorDiscoveringCompiler.execute(AnnotationProcessorDiscoveringCompiler.java:38)
+	at org.gradle.api.internal.tasks.compile.ModuleApplicationNameWritingCompiler.execute(ModuleApplicationNameWritingCompiler.java:46)
+	at org.gradle.api.internal.tasks.compile.ModuleApplicationNameWritingCompiler.execute(ModuleApplicationNameWritingCompiler.java:36)
+	at org.gradle.jvm.toolchain.internal.DefaultToolchainJavaCompiler.execute(DefaultToolchainJavaCompiler.java:57)
+	at org.gradle.api.tasks.compile.JavaCompile.lambda$createToolchainCompiler$3(JavaCompile.java:206)
+	at org.gradle.api.internal.tasks.compile.CleaningJavaCompiler.execute(CleaningJavaCompiler.java:53)
+	at org.gradle.api.internal.tasks.compile.incremental.IncrementalCompilerFactory.lambda$createRebuildAllCompiler$0(IncrementalCompilerFactory.java:55)
+	at org.gradle.api.internal.tasks.compile.incremental.SelectiveCompiler.execute(SelectiveCompiler.java:70)
+	at org.gradle.api.internal.tasks.compile.incremental.SelectiveCompiler.execute(SelectiveCompiler.java:44)
+	at org.gradle.api.internal.tasks.compile.incremental.IncrementalResultStoringCompiler.execute(IncrementalResultStoringCompiler.java:66)
+	at org.gradle.api.internal.tasks.compile.incremental.IncrementalResultStoringCompiler.execute(IncrementalResultStoringCompiler.java:52)
+	at org.gradle.api.internal.tasks.compile.CompileJavaBuildOperationReportingCompiler$1.call(CompileJavaBuildOperationReportingCompiler.java:64)
+	at org.gradle.api.internal.tasks.compile.CompileJavaBuildOperationReportingCompiler$1.call(CompileJavaBuildOperationReportingCompiler.java:48)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+	at org.gradle.api.internal.tasks.compile.CompileJavaBuildOperationReportingCompiler.execute(CompileJavaBuildOperationReportingCompiler.java:48)
+	at org.gradle.api.tasks.compile.JavaCompile.performCompilation(JavaCompile.java:224)
+	at org.gradle.api.tasks.compile.JavaCompile.performIncrementalCompilation(JavaCompile.java:165)
+	at org.gradle.api.tasks.compile.JavaCompile.compile(JavaCompile.java:150)
+	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
+	at org.gradle.api.internal.project.taskfactory.IncrementalTaskAction.doExecute(IncrementalTaskAction.java:45)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
+	at org.gradle.api.internal.project.taskfactory.IncrementalTaskAction.execute(IncrementalTaskAction.java:26)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:259)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:29)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:26)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:47)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:244)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:227)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:210)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:176)
+	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:110)
+	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:64)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:61)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:61)
+	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:47)
+	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:70)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:40)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:62)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:27)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:192)
+	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:76)
+	at org.gradle.internal.Either$Right.fold(Either.java:176)
+	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:46)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:35)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:49)
+	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:27)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:71)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:39)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:64)
+	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:42)
+	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:77)
+	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:46)
+	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.executeWithNonEmptySources(AbstractSkipEmptyWorkStep.java:133)
+	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:64)
+	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:36)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:36)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:23)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$execute$0(AssignMutableWorkspaceStep.java:35)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:305)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:31)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:22)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:44)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:31)
+	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
+	... 30 more
+
+
+BUILD FAILED in 20s
+2 actionable tasks: 2 executed
+Configuration cache entry stored.
