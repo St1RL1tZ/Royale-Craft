@@ -5,10 +5,11 @@ import royalecraft.entity.ModEntityTypes;
 import royalecraft.entity.projectiles.CannonballEntity;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Monster;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -64,19 +65,19 @@ public class CannonBlockEntity extends BlockEntity {
             ball.setDeltaMovement(dir.scale(1.0D));
             level.addFreshEntity(ball);
             this.shootCooldown = 100; // примерно 5 секунд между выстрелами
-            level.playSound(null, pos, SoundEvents.ENTITY_IRON_GOLEM_ATTACK, SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(null, pos, SoundEvents.IRON_GOLEM_ATTACK, SoundSource.BLOCKS, 1.0F, 1.0F);
         }
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
+        super.saveAdditional(tag, provider);
         tag.putInt("ShootCooldown", this.shootCooldown);
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
+        super.loadAdditional(tag, provider);
         this.shootCooldown = tag.getInt("ShootCooldown");
     }
 }

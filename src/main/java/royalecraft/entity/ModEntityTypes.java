@@ -5,7 +5,6 @@ import royalecraft.entity.projectiles.ArrowEntity;
 import royalecraft.entity.projectiles.CannonballEntity;
 import royalecraft.entity.projectiles.FireballEntity;
 
-import net.minecraft.core.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;

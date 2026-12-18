@@ -79,8 +79,8 @@ public class CardItem extends Item {
         }
 
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.BLOCK_NOTE_BLOCK_PLING, SoundSource.PLAYERS, 1.0F, 1.0F);
-        return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand));
+                SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.PLAYERS, 1.0F, 1.0F);
+        return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
     }
 
     @Override

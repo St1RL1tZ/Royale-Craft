@@ -1,10 +1,11 @@
 package royalecraft.block;
 
 import royalecraft.RoyaleCraftMod;
+import royalecraft.blockentity.CannonBlockEntity;
 import royalecraft.item.ModItems;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.sounds.SoundType;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;

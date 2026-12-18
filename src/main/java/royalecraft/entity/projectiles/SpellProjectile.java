@@ -1,7 +1,6 @@
 package royalecraft.entity.projectiles;
 
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
@@ -38,7 +37,7 @@ public abstract class SpellProjectile extends ThrowableItemProjectile {
     protected void onHitEntity(EntityHitResult result) {
         super.onHitEntity(result);
         if (result.getEntity() instanceof LivingEntity target) {
-            target.hurt(this.level.damageSources().thrown(this, this.getOwner()), this.damage);
+            target.hurt(this.damageSources().thrown(this, this.getOwner()), this.damage);
         }
         this.discard();
     }
@@ -46,8 +45,8 @@ public abstract class SpellProjectile extends ThrowableItemProjectile {
     @Override
     protected void onHitBlock(BlockHitResult result) {
         super.onHitBlock(result);
-        this.level.playSound(null, result.getBlockPos(), SoundEvents.ENTITY_SNOWBALL_THROW,
-                SoundSource.NEUTRAL, 0.5F, 1.0F / (this.random.nextFloat() * 0.4F + 0.8F));
+        this.playSound(SoundEvents.ARROW_HIT, 0.5F,
+                1.0F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
         this.discard();
     }
 }

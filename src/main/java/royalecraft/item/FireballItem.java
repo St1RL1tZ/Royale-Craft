@@ -37,7 +37,7 @@ public class FireballItem extends SpellItem {
         fireball.moveTo(player.getX(), player.getY() + player.getEyeHeight(), player.getZ());
         fireball.setDeltaMovement(look.scale(1.5D));
         level.addFreshEntity(fireball);
-        level.playSound(null, player, SoundEvents.ENTITY_FIREWORK_ROCKET_BLAST, SoundSource.PLAYERS, 1.0F, 1.0F);
-        return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand));
+        level.playSound(null, player, SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.PLAYERS, 1.0F, 1.0F);
+        return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
     }
 }

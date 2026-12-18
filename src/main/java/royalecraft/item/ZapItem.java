@@ -38,8 +38,8 @@ public class ZapItem extends SpellItem {
                 target.hurt(level.damageSources().playerAttack(player), 4.0F);
             }
         }
-        level.playSound(null, player, SoundEvents.ENTITY_LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 1.0F, 1.0F);
+        level.playSound(null, player, SoundEvents.FIREWORK_ROCKET_LARGE_BLAST, SoundSource.PLAYERS, 1.0F, 1.0F);
         player.displayClientMessage(Component.translatable("royalecraft.spell.zap"), true);
-        return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand));
+        return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
     }
 }

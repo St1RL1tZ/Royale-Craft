@@ -9,7 +9,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -99,13 +99,13 @@ public final class Troops {
                 double dist = this.distanceToSqr(target);
                 if (dist > 4.0D && dist < 64.0D) {
                     Vec3 dir = target.getEyePosition().subtract(this.getEyePosition()).normalize();
-                    ArrowEntity arrow = new ArrowEntity(ModEntityTypes.SPELL_ARROW.get(), this.level);
+                    ArrowEntity arrow = new ArrowEntity(ModEntityTypes.SPELL_ARROW.get(), this.level());
                     arrow.moveTo(this.getX(), this.getY() + this.getEyeHeight(), this.getZ());
                     arrow.setDeltaMovement(dir.scale(1.4D));
-                    this.level.addFreshEntity(arrow);
+                    this.level().addFreshEntity(arrow);
                     this.shootCooldown = 40;
-                    this.level.playSound(null, this, SoundEvents.ENTITY_ARROW_SHOOT, SoundSource.NEUTRAL,
-                            1.0F, 1.0F / (this.level.random.nextFloat() * 0.4F + 0.8F));
+                    this.playSound(SoundEvents.ARROW_SHOOT, 1.0F,
+                            1.0F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
                 }
             }
         }

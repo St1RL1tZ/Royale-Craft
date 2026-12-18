@@ -40,7 +40,7 @@ public class ArrowsItem extends SpellItem {
             arrow.setDeltaMovement(dir.scale(1.2D));
             level.addFreshEntity(arrow);
         }
-        level.playSound(null, player, SoundEvents.ENTITY_ARROW_SHOOT, SoundSource.PLAYERS, 1.0F, 1.0F);
-        return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand));
+        level.playSound(null, player, SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 1.0F, 1.0F);
+        return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
     }
 }

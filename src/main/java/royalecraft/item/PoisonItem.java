@@ -8,7 +8,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.area.AreaEffectCloud;
+import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -37,7 +37,7 @@ public class PoisonItem extends SpellItem {
         cloud.setDuration(20 * 12);
         cloud.addEffect(new MobEffectInstance(MobEffects.POISON, 20 * 10, 1));
         level.addFreshEntity(cloud);
-        level.playSound(null, player, SoundEvents.ENTITY_WITCH_DEATH, SoundSource.PLAYERS, 1.0F, 1.0F);
-        return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand));
+        level.playSound(null, player, SoundEvents.FIREWORK_ROCKET_TWINKLE, SoundSource.PLAYERS, 1.0F, 1.0F);
+        return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
     }
 }

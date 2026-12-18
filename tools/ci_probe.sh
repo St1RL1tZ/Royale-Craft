@@ -1,56 +1,76 @@
 #!/usr/bin/env bash
-# Зонд API: печатает точные сигнатуры классов Minecraft/Forge из mavenized-джарника,
-# чтобы править код по фактам, а не по догадкам.
+# Зонд API v2: точные сигнатуры нужных классов из mavenized-джарника.
 set -uo pipefail
 
-gradle help --no-daemon -q > /dev/null 2>&1 || true   # триггерит mavenizer (кэшируется)
-
-echo "=================== МАВЕН-РЕПОЗИТОРИЙ ==================="
-find .gradle/mavenizer/repo -name '*.pom' | head -20
-echo "=================== ЗАВИСИМОСТИ ==================="
-cat .gradle/mavenizer/dependencies/default.json 2>/dev/null | head -40
+gradle help --no-daemon -q > /dev/null 2>&1 || true
 
 CP=$(find .gradle/mavenizer/repo -name '*.jar' | tr '\n' ':')
-echo "=================== JAR-Ы В CLASSPATH ==================="
-find .gradle/mavenizer/repo -name '*.jar' | head -20
+MAINJAR=$(find .gradle/mavenizer/repo/net/minecraftforge -name '*.jar' ! -name '*sources*' | head -1)
+echo "MAINJAR=$MAINJAR"
 
 probe() {
   echo "=================== javap $1 ==================="
-  javap -cp "$CP" "$1" 2>&1 | head -60
+  javap -cp "$CP" "$1" 2>&1 | grep -E "$2" | head -40
 }
 
-probe net.minecraft.world.level.block.entity.BlockEntity
-probe net.minecraft.client.model.Model
-probe net.minecraft.client.model.geom.ModelPart
-probe net.minecraft.world.entity.Entity
-probe net.minecraft.world.InteractionResultHolder
-probe 'net.minecraft.world.item.Item'
-probe 'net.minecraft.world.entity.EntityType$Builder'
-probe 'net.minecraft.world.level.block.entity.BlockEntityType$Builder'
-probe net.minecraft.world.entity.Mob
-probe 'net.minecraft.world.entity.ai.attributes.AttributeSupplier$Builder'
-probe net.minecraftforge.event.entity.EntityAttributeCreationEvent
-probe 'net.minecraftforge.event.TickEvent$PlayerTickEvent'
-probe 'net.minecraftforge.client.event.EntityRenderersEvent$RegisterRenderers'
-probe net.minecraftforge.registries.ForgeRegistries
-probe net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext
-probe net.minecraft.client.renderer.entity.MobRenderer
-probe net.minecraft.client.renderer.entity.ThrownItemRenderer
-probe net.minecraft.world.entity.projectile.ThrowableItemProjectile
-probe 'net.minecraft.client.model.geom.builders.CubeListBuilder'
-probe 'net.minecraft.client.model.geom.builders.LayerDefinition'
-probe 'net.minecraft.client.model.geom.builders.PartDefinition'
-probe net.minecraft.world.item.CreativeModeTab
-probe net.minecraft.world.entity.ai.goal.MeleeAttackGoal
+echo "########## КЛЮЧЕВЫЕ ГЕТТЕРЫ Entity ##########"
+probe net.minecraft.world.entity.Entity 'level|Level|moveTo|setPos|getEye|playSound|damageSources|getRandom|discard|distanceTo|getUUID|isAlive|getLookAngle|blockPosition|getPersistentData|saveAdditional|addAdditional|readAdditional|tickCount'
 
-echo "=================== SoundEvents (звучки) ==================="
-javap -cp "$CP" net.minecraft.sounds.SoundEvents 2>&1 | grep -iE 'snowball|arrow|golem|witch|lightning|pling|note_block|firework' | head -25
+echo "########## Player ##########"
+probe net.minecraft.world.entity.player.Player 'Cooldown|cooldown|displayClient|getPersistent|getEyeHeight|getEyePosition'
 
-echo "=================== Расположение классов ==================="
-MAINJAR=$(find .gradle/mavenizer/repo -name '*.jar' ! -name '*sources*' ! -name '*javadoc*' | head -1)
-unzip -l "$MAINJAR" 2>/dev/null | grep -iE 'LightningBolt\.class|AreaEffectCloud\.class|/Monster\.class|NearestAttackableTargetGoal|SoundType\.class|CubeDeformation|CuboidDeformation|ModelPartBuilder|ResourceLocation\.class|Identifier\.class|TooltipFlag|TooltipContext|RenderGui|TooltipComponent' | head -40
+echo "########## LivingEntity ##########"
+probe net.minecraft.world.entity.LivingEntity 'hurt\(|getEyeHeight|getEyePosition|isAlive|getTarget'
 
-echo "=================== Клиентские события Forge ==================="
-unzip -l "$MAINJAR" 2>/dev/null | grep -iE 'net/minecraftforge/client/event/.*\.class' | head -60
+echo "########## DamageSources ##########"
+probe net.minecraft.world.damagesource.DamageSources 'thrown|mobAttack|playerAttack|arrow|generic|fireball'
 
-echo "=================== Конец зонда ==================="
+echo "########## AreaEffectCloud ##########"
+probe net.minecraft.world.entity.AreaEffectCloud 'setRadius|setDuration|addEffect|<init>'
+
+echo "########## NearestAttackableTargetGoal ##########"
+probe net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal 'NearestAttackableTargetGoal\(|<init>'
+
+echo "########## EntityRenderer ##########"
+probe net.minecraft.client.renderer.entity.EntityRenderer 'render\(|getTextureLocation|shadowRadius|<init>'
+
+echo "########## EntityModel ##########"
+probe net.minecraft.client.model.EntityModel 'setupAnim|renderToBuffer|<init>|prepareMobModel'
+
+echo "########## GuiGraphics ##########"
+probe net.minecraft.client.gui.GuiGraphics 'fill\(|drawString|<init>'
+
+echo "########## Minecraft ##########"
+probe net.minecraft.client.Minecraft 'getWindow|player|font|getInstance'
+
+echo "########## Window ##########"
+probe net.minecraft.client.Window 'GuiScaled|getHeight|getWidth'
+
+echo "########## Item\$Properties ##########"
+probe 'net.minecraft.world.item.Item$Properties' 'stacksTo|<init>|fireResistant'
+
+echo "########## Level ##########"
+probe net.minecraft.world.level.Level 'clip\(|getEntitiesOfClass|addFreshEntity|playSound|isClientSide|random|damageSources'
+
+echo "########## AABB ##########"
+probe net.minecraft.world.phys.AABB '<init>'
+
+echo "########## SoundSource ##########"
+probe net.minecraft.sounds.SoundSource 'NEUTRAL|PLAYERS|BLOCKS|MASTER|VOICES'
+
+echo "########## Registries ##########"
+probe net.minecraft.core.registries.Registries 'CREATIVE|ITEM|BLOCK'
+
+echo "########## CreativeModeTab\$Builder ##########"
+probe 'net.minecraft.world.item.CreativeModeTab$Builder' 'icon|title|displayItems|build|<init>'
+
+echo "########## SoundEvents (добивка) ##########"
+javap -cp "$CP" net.minecraft.sounds.SoundEvents 2>&1 | grep -E 'SNOWBALL|WITCH|LIGHTNING|NOTE_BLOCK|PLING' | head -15
+
+echo "########## События рендера оверлеев (в jar) ##########"
+unzip -l "$MAINJAR" 2>/dev/null | grep -iE 'RenderGame|RenderGui|OverlayEvent|RegisterGuiOverlays|AddGuiOverlay' | head -15
+
+echo "########## События клиента (добивка R*) ##########"
+unzip -l "$MAINJAR" 2>/dev/null | grep -E 'net/minecraftforge/client/event/[RS]' | head -30
+
+echo "=================== Конец зонда v2 ==================="

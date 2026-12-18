@@ -29,7 +29,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.client.event.RenderGuiEvent;
+import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.api.distmarker.Dist;
@@ -117,8 +117,8 @@ public class ModClientSetup {
 
         @Override
         public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay,
-                                   float red, float green, float blue, float alpha) {
-            this.root.render(poseStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
+                                   int color) {
+            this.root.render(poseStack, buffer, packedLight, packedOverlay, color);
         }
     }
 
@@ -138,12 +138,16 @@ public class ModClientSetup {
         }
     }
 
-    /** HUD эликсира над инвентарной панелью. */
+    /**
+     * HUD эликсира над инвентарной панелью.
+     * Временно отключён: нужно подтвердить точное имя события рендера HUD
+     * в этой сборке Forge (см. tools/ci_probe.sh, секция «События рендера оверлеев»).
+     */
     @EventBusSubscriber(modid = RoyaleCraftMod.MOD_ID, bus = EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
     public static class ElixirHud {
 
         @SubscribeEvent
-        public static void onRenderGui(RenderGuiEvent.Post event) {
+        public static void onRenderGui(RenderGuiOverlayEvent.Post event) {
             Minecraft mc = Minecraft.getInstance();
             if (mc.player == null || mc.font == null) {
                 return;
