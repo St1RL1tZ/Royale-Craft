@@ -38,7 +38,8 @@ public class CannonBlockEntity extends BlockEntity {
         }
 
         Vec3 center = Vec3.atCenterOf(pos).add(0.0D, 1.0D, 0.0D);
-        AABB box = new AABB(center).inflate(10.0D, 6.0D, 10.0D);
+        AABB box = new AABB(center.x() - 0.5D, center.y() - 0.5D, center.z() - 0.5D,
+                center.x() + 0.5D, center.y() + 0.5D, center.z() + 0.5D).inflate(10.0D, 6.0D, 10.0D);
 
         LivingEntity target = null;
         double bestDistance = Double.MAX_VALUE;

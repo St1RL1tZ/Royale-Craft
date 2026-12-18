@@ -27,7 +27,8 @@ public class ElixirHelper {
     }
 
     public static void setElixir(Player player, int value) {
-        player.getPersistentData().putInt(NBT_ELIXIR, Math.clamp(value, 0, MAX_ELIXIR));
+        int clamped = Math.max(0, Math.min(value, MAX_ELIXIR));
+        player.getPersistentData().putInt(NBT_ELIXIR, clamped);
     }
 
     public static boolean canSpend(Player player, int cost) {

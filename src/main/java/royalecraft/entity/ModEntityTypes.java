@@ -28,7 +28,7 @@ public class ModEntityTypes {
                                                                                  float width, float height) {
         return register(name, () -> EntityType.Builder.of(factory, MobCategory.CREATURE)
                 .sized(width, height)
-                .build(ResourceLocation.fromNamespaceAndPath(RoyaleCraftMod.MOD_ID, name)));
+                .build(RoyaleCraftMod.MOD_ID + ":" + name));
     }
 
     private static <T extends net.minecraft.world.entity.Entity> RegistryObject<EntityType<T>> missile(String name,
@@ -36,7 +36,7 @@ public class ModEntityTypes {
                                                                                                        float width, float height) {
         return register(name, () -> EntityType.Builder.of(factory, MobCategory.MISC)
                 .sized(width, height)
-                .build(ResourceLocation.fromNamespaceAndPath(RoyaleCraftMod.MOD_ID, name)));
+                .build(RoyaleCraftMod.MOD_ID + ":" + name));
     }
 
     private static <T extends net.minecraft.world.entity.Entity> RegistryObject<EntityType<T>> register(String name,

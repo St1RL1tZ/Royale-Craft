@@ -4,10 +4,7 @@ import royalecraft.RoyaleCraftMod;
 import royalecraft.item.ModItems;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundType;
-import net.minecraft.world.level.BlockReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -41,8 +38,7 @@ public class ModBlocks {
                     .mapColor(MapColor.STONE)
                     .strength(3.0F, 1200.0F)
                     .noOcclusion()
-                    .sound(SoundType.METAL)
-                    .isRedstoneConductor((state, pos, reader) -> false)));
+                    .sound(SoundType.METAL)));
 
     // Сборщик эликсира — декоративный блок (будущий пассивный источник эликсира)
     public static final RegistryObject<Block> ELIXIR_COLLECTOR = registerBlock("elixir_collector",

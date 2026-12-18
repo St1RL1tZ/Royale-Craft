@@ -5,98 +5,109 @@ import royalecraft.entity.ModEntityTypes;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.model.CuboidDeformation;
-import net.minecraft.client.renderer.model.ModelPart;
-import net.minecraft.client.renderer.model.ModelPartBuilder;
-import net.minecraft.client.renderer.model.PartDefinition;
-import net.minecraft.client.renderer.model.PartPose;
-import net.minecraft.core.OverlayTexture;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.client.event.RenderGameOverlayEvent;
-import net.minecraftforge.client.entity.EntityRenderers;
-import net.minecraftforge.common.MinecraftForge;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.event.RenderGuiEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.api.distmarker.Dist;
 
-import org.joml.Matrix4f;
-
 /**
  * Клиентская часть мода: рендеры сущностей (простые кубики с текстурами)
- * и HUD эликсира на экране.
+ * и HUD эликсира на экране. Всё регистрируется через события (мод- и
+ * Forge-шина), только на клиенте.
  */
-@OnlyIn(Dist.CLIENT)
 public class ModClientSetup {
-    public static void init() {
-        ResourceLocation knightTex = tex("entity/knight.png");
-        ResourceLocation archerTex = tex("entity/archer.png");
-        ResourceLocation giantTex = tex("entity/giant.png");
-        ResourceLocation goblinTex = tex("entity/goblin.png");
-        ResourceLocation spearGoblinTex = tex("entity/spear_goblin.png");
-        ResourceLocation minionTex = tex("entity/minion.png");
-        ResourceLocation miniPekkaTex = tex("entity/mini_pekka.png");
-        ResourceLocation valkyrieTex = tex("entity/valkyrie.png");
-        ResourceLocation skeletonTex = tex("entity/skeleton.png");
-        ResourceLocation cannonballTex = tex("entity/cannonball.png");
-        ResourceLocation fireballTex = tex("entity/fireball.png");
-        ResourceLocation arrowTex = tex("entity/arrow.png");
 
-        EntityRenderers.register(ModEntityTypes.KNIGHT.get(),
-                ctx -> new BoxEntityRenderer<>(ctx, knightTex, 0.6F));
-        EntityRenderers.register(ModEntityTypes.ARCHER.get(),
-                ctx -> new BoxEntityRenderer<>(ctx, archerTex, 0.6F));
-        EntityRenderers.register(ModEntityTypes.GIANT.get(),
-                ctx -> new BoxEntityRenderer<>(ctx, giantTex, 1.4F));
-        EntityRenderers.register(ModEntityTypes.GOBLIN.get(),
-                ctx -> new BoxEntityRenderer<>(ctx, goblinTex, 0.5F));
-        EntityRenderers.register(ModEntityTypes.SPEAR_GOBLIN.get(),
-                ctx -> new BoxEntityRenderer<>(ctx, spearGoblinTex, 0.5F));
-        EntityRenderers.register(ModEntityTypes.MINION.get(),
-                ctx -> new BoxEntityRenderer<>(ctx, minionTex, 0.4F));
-        EntityRenderers.register(ModEntityTypes.MINI_PEKKA.get(),
-                ctx -> new BoxEntityRenderer<>(ctx, miniPekkaTex, 0.8F));
-        EntityRenderers.register(ModEntityTypes.VALKYRIE.get(),
-                ctx -> new BoxEntityRenderer<>(ctx, valkyrieTex, 0.7F));
-        EntityRenderers.register(ModEntityTypes.SKELETON_ROYALE.get(),
-                ctx -> new BoxEntityRenderer<>(ctx, skeletonTex, 0.4F));
-
-        EntityRenderers.register(ModEntityTypes.CANNONBALL.get(),
-                ctx -> new ProjectileRenderer<>(ctx, cannonballTex, 0.25F));
-        EntityRenderers.register(ModEntityTypes.FIREBALL.get(),
-                ctx -> new ProjectileRenderer<>(ctx, fireballTex, 0.3F));
-        EntityRenderers.register(ModEntityTypes.SPELL_ARROW.get(),
-                ctx -> new ProjectileRenderer<>(ctx, arrowTex, 0.2F));
-
-        MinecraftForge.EVENT_BUS.register(new ElixirHud());
+    private static ModelLayerLocation layer(String name) {
+        return new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(RoyaleCraftMod.MOD_ID, name), "main");
     }
 
     private static ResourceLocation tex(String path) {
-        return new ResourceLocation(RoyaleCraftMod.MOD_ID, "textures/" + path);
+        return ResourceLocation.fromNamespaceAndPath(RoyaleCraftMod.MOD_ID, "textures/" + path);
+    }
+
+    private static LayerDefinition box(float width, float height, float depth) {
+        MeshDefinition mesh = new MeshDefinition();
+        mesh.getRoot().addOrReplaceChild("box",
+                CubeListBuilder.create().texOffs(0, 0)
+                        .addBox(-width * 8.0F, 0.0F, -depth * 8.0F,
+                                width * 16.0F, height * 16.0F, depth * 16.0F, new CubeDeformation(0.0F)),
+                PartPose.ZERO);
+        return LayerDefinition.create(mesh, 64, 32);
+    }
+
+    /** Регистрация рендереров и моделей — мод-шина, только клиент. */
+    @EventBusSubscriber(modid = RoyaleCraftMod.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+    public static class RenderSetup {
+
+        @SubscribeEvent
+        public static void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+            event.registerLayerDefinition(layer("knight"), () -> box(0.6F, 1.8F, 0.6F));
+            event.registerLayerDefinition(layer("archer"), () -> box(0.6F, 1.8F, 0.6F));
+            event.registerLayerDefinition(layer("giant"), () -> box(1.4F, 3.2F, 1.4F));
+            event.registerLayerDefinition(layer("goblin"), () -> box(0.5F, 1.6F, 0.5F));
+            event.registerLayerDefinition(layer("spear_goblin"), () -> box(0.5F, 1.6F, 0.5F));
+            event.registerLayerDefinition(layer("minion"), () -> box(0.4F, 0.8F, 0.4F));
+            event.registerLayerDefinition(layer("mini_pekka"), () -> box(0.8F, 2.2F, 0.8F));
+            event.registerLayerDefinition(layer("valkyrie"), () -> box(0.7F, 2.0F, 0.7F));
+            event.registerLayerDefinition(layer("skeleton"), () -> box(0.4F, 0.8F, 0.4F));
+        }
+
+        @SubscribeEvent
+        public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
+            regMob(event, ModEntityTypes.KNIGHT.get(), "knight", "entity/knight.png", 0.6F);
+            regMob(event, ModEntityTypes.ARCHER.get(), "archer", "entity/archer.png", 0.6F);
+            regMob(event, ModEntityTypes.GIANT.get(), "giant", "entity/giant.png", 1.4F);
+            regMob(event, ModEntityTypes.GOBLIN.get(), "goblin", "entity/goblin.png", 0.5F);
+            regMob(event, ModEntityTypes.SPEAR_GOBLIN.get(), "spear_goblin", "entity/spear_goblin.png", 0.5F);
+            regMob(event, ModEntityTypes.MINION.get(), "minion", "entity/minion.png", 0.4F);
+            regMob(event, ModEntityTypes.MINI_PEKKA.get(), "mini_pekka", "entity/mini_pekka.png", 0.8F);
+            regMob(event, ModEntityTypes.VALKYRIE.get(), "valkyrie", "entity/valkyrie.png", 0.7F);
+            regMob(event, ModEntityTypes.SKELETON_ROYALE.get(), "skeleton", "entity/skeleton.png", 0.4F);
+
+            // Снаряды рендерятся ванильным способом как предметы
+            event.registerEntityRenderer(ModEntityTypes.CANNONBALL.get(), ThrownItemRenderer::new);
+            event.registerEntityRenderer(ModEntityTypes.FIREBALL.get(), ThrownItemRenderer::new);
+            event.registerEntityRenderer(ModEntityTypes.SPELL_ARROW.get(), ThrownItemRenderer::new);
+        }
+
+        private static <T extends Mob> void regMob(EntityRenderersEvent.RegisterRenderers event,
+                                                   EntityType<T> type, String layerName, String texturePath,
+                                                   float shadowRadius) {
+            event.registerEntityRenderer(type, ctx -> new BoxEntityRenderer<>(ctx,
+                    ctx.bakeLayer(layer(layerName)), tex(texturePath), shadowRadius));
+        }
     }
 
     /** Простая кубическая модель для любой сущности (MVP). */
-    public static class BoxModel<T extends Entity> extends net.minecraft.client.renderer.entity.EntityModel<T> {
-        private final ModelPart part;
-        private final ResourceLocation texture;
+    public static class BoxModel<T extends Entity> extends EntityModel<T> {
+        private final ModelPart root;
 
-        public BoxModel(float width, float height, float depth, ResourceLocation texture) {
-            PartDefinition root = PartDefinition.empty();
-            PartDefinition box = root.addOrReplaceChild("box",
-                    ModelPartBuilder.create()
-                            .addCuboid("mesh", -width / 2.0F, 0.0F, -depth / 2.0F,
-                                    width, height, depth, 0.0F, 0.0F, CuboidDeformation.NONE),
-                    PartPose.ZERO);
-            this.part = box;
-            this.texture = texture;
+        public BoxModel(ModelPart root) {
+            this.root = root;
         }
 
         @Override
@@ -105,49 +116,20 @@ public class ModClientSetup {
         }
 
         @Override
-        public void renderToBuffer(net.minecraft.world.level.renderer.PoseStack stack,
-                                   MultiBufferSource buffer, int packedLight, int packedOverlay,
+        public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay,
                                    float red, float green, float blue, float alpha) {
-            this.part.render(stack, buffer.getBuffer(RenderType.entityCutout(this.texture)),
-                    packedLight, packedOverlay, red, green, blue, alpha);
+            this.root.render(poseStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
         }
     }
 
     /** Рендер живой сущности-кубика. */
-    public static class BoxEntityRenderer<T extends LivingEntity> extends MobRenderer<T, BoxModel<T>> {
+    public static class BoxEntityRenderer<T extends Mob> extends MobRenderer<T, BoxModel<T>> {
         private final ResourceLocation texture;
 
-        public BoxEntityRenderer(EntityRendererProvider.Context context, ResourceLocation texture, float shadowRadius) {
-            super(context, new BoxModel<>(shadowRadius, shadowRadius * 2.5F, shadowRadius, texture), shadowRadius);
+        public BoxEntityRenderer(EntityRendererProvider.Context context, ModelPart part,
+                                 ResourceLocation texture, float shadowRadius) {
+            super(context, new BoxModel<>(part), shadowRadius);
             this.texture = texture;
-        }
-
-        @Override
-        public ResourceLocation getTextureLocation(T entity) {
-            return texture;
-        }
-    }
-
-    /** Рендер снаряда-кубика. */
-    public static class ProjectileRenderer<T extends Entity> extends EntityRenderer<T> {
-        private final BoxModel<T> model;
-        private final ResourceLocation texture;
-
-        public ProjectileRenderer(EntityRendererProvider.Context context, ResourceLocation texture, float shadowRadius) {
-            super(context);
-            this.texture = texture;
-            this.shadowRadius = shadowRadius;
-            this.model = new BoxModel<>(shadowRadius, shadowRadius, shadowRadius, texture);
-        }
-
-        @Override
-        public void render(T entity, float yaw, float partialTicks,
-                           net.minecraft.world.level.renderer.PoseStack stack,
-                           MultiBufferSource buffer, int packedLight) {
-            stack.pushPose();
-            this.model.renderToBuffer(stack, buffer, packedLight, OverlayTexture.NO_OVERLAY,
-                    1.0F, 1.0F, 1.0F, 1.0F);
-            stack.popPose();
         }
 
         @Override
@@ -157,9 +139,11 @@ public class ModClientSetup {
     }
 
     /** HUD эликсира над инвентарной панелью. */
+    @EventBusSubscriber(modid = RoyaleCraftMod.MOD_ID, bus = EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
     public static class ElixirHud {
+
         @SubscribeEvent
-        public void onRenderOverlay(RenderGameOverlayEvent.Post event) {
+        public static void onRenderGui(RenderGuiEvent.Post event) {
             Minecraft mc = Minecraft.getInstance();
             if (mc.player == null || mc.font == null) {
                 return;
@@ -169,7 +153,7 @@ public class ModClientSetup {
             int max = royalecraft.util.ElixirHelper.MAX_ELIXIR;
 
             int x = 10;
-            int y = mc.getWindow().getHeight() - 60;
+            int y = mc.getWindow().getGuiScaledHeight() - 60;
             int width = 44;
             int height = 8;
 

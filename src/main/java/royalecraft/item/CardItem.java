@@ -1,10 +1,8 @@
 package royalecraft.item;
 
-import royalecraft.RoyaleCraftMod;
 import royalecraft.entity.Troops.TroopEntity;
 import royalecraft.util.ElixirHelper;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -15,22 +13,23 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipComponent;
-import net.minecraft.world.item.TooltipContext;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+
 import java.util.List;
-import java.util.UUID;
+import java.util.function.Supplier;
 
 /**
  * Карта призыва войска. При использовании тратит эликсир, ставит перезарядку
  * и спавнит выбранное существо перед игроком в сторону взгляда.
  */
 public class CardItem extends Item {
-    private final EntityType<? extends LivingEntity> troopType;
+    private final Supplier<? extends EntityType<? extends LivingEntity>> troopType;
     private final int elixirCost;
     private final int spawnCount;
 
-    public CardItem(EntityType<? extends LivingEntity> troopType, int elixirCost, int spawnCount, Properties properties) {
+    public CardItem(Supplier<? extends EntityType<? extends LivingEntity>> troopType,
+                    int elixirCost, int spawnCount, Properties properties) {
         super(properties);
         this.troopType = troopType;
         this.elixirCost = elixirCost;
@@ -59,14 +58,14 @@ public class CardItem extends Item {
         ElixirHelper.spend(player, elixirCost);
         player.getCooldowns().addCooldown(this, 40); // 2 секунды перезарядки
 
-        // Спавнимь немного перед игроком, в сторону взгляда
+        // Спавним немного перед игроком, в сторону взгляда
         var look = player.getLookAngle().normalize();
         double x = player.getX() + look.x() * 3.0D;
         double y = player.getY() + 0.5D;
         double z = player.getZ() + look.z() * 3.0D;
 
         for (int i = 0; i < spawnCount; i++) {
-            LivingEntity troop = (LivingEntity) troopType.create(level);
+            LivingEntity troop = troopType.get().create(level);
             if (troop == null) {
                 continue;
             }
@@ -85,7 +84,7 @@ public class CardItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipComponent flag) {
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("royalecraft.card.elixir_cost", elixirCost));
         tooltip.add(Component.translatable("royalecraft.card.cooldown_seconds", 2));
         super.appendHoverText(stack, context, tooltip, flag);
